@@ -24,6 +24,11 @@
 
 頁面會從 Google Fonts 載入字型，離線時會改用系統字型。
 
+## 使用說明
+
+- [PDF 版（附畫面截圖）](docs/Matrix-Fun2young-guide.pdf)
+- [Blogger 文章原始碼](docs/blogger.html)
+
 ## 聯絡
 
 funtooyoung@gmail.com
