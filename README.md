@@ -4,7 +4,9 @@
 
 ## 開始使用
 
-用瀏覽器開啟 `index.html` 即可，不需要安裝或建置。
+線上使用：<https://matrix.fun2young.com>
+
+也可以下載後用瀏覽器開啟 `index.html`，不需要安裝或建置。
 
 ## 功能
 
