@@ -476,21 +476,21 @@ $('cm').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.pre
 addEventListener('pointerdown',e=>{if(!e.target.closest('#cm'))$('cm').hidden=true},true)
 addEventListener('scroll',()=>$('cm').hidden=true,{passive:true})
 addEventListener('keydown',e=>{if(e.key==='Escape')$('cm').hidden=true})
-let tapd=null,press=null
+let tapd=null,dbl=null,press=null
 for(const k of['L','R']){const M=$('m'+k)
 M.addEventListener('pointerover',e=>{if(g||e.pointerType==='touch')return;const b=e.target.closest('.t');if(b)info(k,b);else $('hov').hidden=true})
 M.addEventListener('pointerleave',()=>$('hov').hidden=true)
 M.addEventListener('focusin',e=>{const b=e.target.closest('.t');if(b&&b.matches(':focus-visible'))info(k,b)})
 M.addEventListener('focusout',()=>$('hov').hidden=true)
-M.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.ct'))return;const T=performance.now();if(tapd&&T-tapd.t<450&&Math.hypot(e.clientX-tapd.x,e.clientY-tapd.y)<24){const o=tapd;tapd=null;e.preventDefault();if(o.id)open1(o.id);else add1(k==='L'?up():here,spot(k,o.x,o.y));return}
- const b=e.target.closest('span')?.closest('.t')??near(k,e.clientX,e.clientY);$('hov').hidden=true;tapd={t:T,x:e.clientX,y:e.clientY,id:b?b.dataset.id:null};if(b&&b.dataset.id==='draft')tapd=null
+M.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.ct'))return;const T=performance.now();if(tapd&&T-tapd.t<450&&Math.hypot(e.clientX-tapd.x,e.clientY-tapd.y)<24){dbl=tapd;tapd=null}else dbl=null
+ const b=e.target.closest('span')?.closest('.t')??near(k,e.clientX,e.clientY);$('hov').hidden=true;if(!dbl){tapd={t:T,x:e.clientX,y:e.clientY,id:b?b.dataset.id:null};if(b&&b.dataset.id==='draft')tapd=null}
  clearTimeout(press);if(e.pointerType==='touch'&&tapd){const{x,y,id}=tapd;press=setTimeout(()=>{tapd=null;if(g){g.b.classList.remove('drag');g=null}cmenu(k,id,x,y)},550)}
  if(!b)return;g={b,id:b.dataset.id,x:e.clientX,y:e.clientY,mv:false};b.setPointerCapture(e.pointerId)})
 for(const t of['pointerup','pointercancel'])M.addEventListener(t,()=>clearTimeout(press))
-M.addEventListener('pointermove',e=>{if(tapd&&Math.hypot(e.clientX-tapd.x,e.clientY-tapd.y)>8){clearTimeout(press);tapd=null}})
+M.addEventListener('pointermove',e=>{if(tapd&&Math.hypot(e.clientX-tapd.x,e.clientY-tapd.y)>8){clearTimeout(press);tapd=null}if(dbl&&Math.hypot(e.clientX-dbl.x,e.clientY-dbl.y)>24)dbl=null})
 M.addEventListener('contextmenu',e=>{if(e.target.closest('.ct'))return;e.preventDefault();if(e.pointerType==='touch'||!$('cm').hidden)return;let x=e.clientX,y=e.clientY,b=e.target.closest('span')?.closest('.t')??near(k,x,y);const f=document.activeElement?.closest?.('.t');if(e.button!==2&&f&&M.contains(f)){b=f;const r=f.getBoundingClientRect();x=r.left+22;y=r.top+30}if(b?.dataset.id==='draft')return;tapd=null;cmenu(k,b?b.dataset.id:null,x,y)})
 M.addEventListener('pointermove',e=>{if(!g)return;if(!g.mv&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<5)return;g.mv=true;g.b.classList.add('drag');const r=M.getBoundingClientRect(),n=ui.cen[k];g.u=unp((e.clientX-r.left)/r.width*100,n.x);g.i=unp(100-(e.clientY-r.top)/r.height*100,n.y);g.b.style.left=pct(g.u,n.x)+'%';g.b.style.top=100-pct(g.i,n.y)+'%'})
-M.addEventListener('pointerup',()=>{if(!g)return;const{mv,id,i,u}=g;g=null;if(mv){mark();const r=as(k,()=>place(id,i,u));on=id;commit(id,r)}else if(id!=='draft')hit(k,id)})
+M.addEventListener('pointerup',()=>{if(dbl&&!g?.mv){const o=dbl;dbl=null;g=null;if(o.id)open1(o.id);else add1(k==='L'?up():here,spot(k,o.x,o.y));return}dbl=null;if(!g)return;const{mv,id,i,u}=g;g=null;if(mv){mark();const r=as(k,()=>place(id,i,u));on=id;commit(id,r)}else if(id!=='draft')hit(k,id)})
 M.addEventListener('pointercancel',()=>{g=null;tiles()})
 M.addEventListener('keydown',e=>{const b=e.target.closest('.t'),a={ArrowUp:[2,0],ArrowDown:[-2,0],ArrowLeft:[0,-2],ArrowRight:[0,2]}[e.key];if(!b)return;const id=b.dataset.id;if(a){e.preventDefault();mark();commit(id,as(k,()=>{const p=pos(id===edit||id==='draft'?D:at(byId(id)));return place(id,p.i+a[0],p.u+a[1])}));M.querySelector(`[data-id="${id}"]`)?.focus()}else if((e.key==='Enter'||e.key===' ')&&id!=='draft'){e.preventDefault();e.key===' '?hit(k,id):open1(id)}})
 }
