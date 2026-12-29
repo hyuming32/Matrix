@@ -177,17 +177,21 @@ html:not(.busy) #mL{height:min(var(--mh,var(--mh0,clamp(360px,50vh,500px))),max(
 #when #days>#dprev,#when #days>#day,#when #days>#dnext{display:none}#when #days:has(#today:disabled){display:none}#when #path{margin-top:0}}
 /* 電腦版順序：日期和提醒、矩陣，月曆和日常列放在矩陣下面 */
 @media(min-width:661px){main{display:flex;flex-direction:column}main>*{order:10}main>#when{order:1;margin-top:0}main>#two{order:2}main>header{order:3;margin-top:12px}main>#dbar{order:4}#dbar:not([hidden])+#when #vt::after{top:0}#pop{top:auto;bottom:58px}}
+/* 手機版：上緣讓開 iPhone 的霧化區、刻度按鈕縮小、手動開關、說明放到圖下面 */
+.mn{display:none}.lk .m .t,.lk .ct,.lk #hs,.lk .gp{touch-action:pan-y}
+@media(max-width:660px),(pointer:coarse){.mn{display:block;margin-left:auto;min-height:30px;height:30px;padding:0 14px;font-size:14px;font-weight:700;color:var(--ac);border:1.5px solid var(--ac)}.mn[aria-pressed=true]{background:var(--ac);color:#fff}.busy .mn{display:none}}
+@media(max-width:660px){html:not(.busy) main{padding-top:calc(env(safe-area-inset-top,0px) + 30px)}html:not(.busy) .ph .seg button{min-height:30px;height:30px;padding:0 9px;font-size:13px}.pane>.note{text-align:right}html:not(.busy) #mL{height:min(var(--mh,var(--mh0,clamp(360px,50vh,500px))),max(300px,calc(100svh - 230px)))}}
 </style></head><body><main>
 <header><h1>艾森豪矩陣</h1><div id="cal"><button type="button" id="calb" aria-expanded="false" aria-controls="pop"></button><div id="strip" role="group" aria-label="這個月的日期"></div></div><button type="button" id="lay" aria-haspopup="dialog">進階設定</button><div id="pop" role="dialog" aria-label="月曆" hidden></div></header>
 <section id="dbar" aria-label="日常時間列" hidden><p id="dsum"></p><button type="button" id="dl" aria-label="看較早的日常"></button><div id="dsc"><div id="dtr"></div></div><button type="button" id="dr" aria-label="看較晚的日常"></button><div class="sp gp" id="dh" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="調整日常時間列的高低" title="上下拉動調整高低，連點兩下恢復"></div></section>
 <div id="when"><div id="wl"><div class="row" id="days"><button type="button" id="dprev">前一天</button><input type="date" id="day" aria-label="查看日期"><button type="button" id="dnext">後一天</button><button type="button" id="today">回到今天</button><b id="dlab"></b></div>
 <nav class="seg" id="path" aria-label="層級路徑" style="align-items:center"></nav></div><div id="vt" aria-hidden="true" title="左右拉動調整寬度，連點兩下回到中間，右鍵選版型"></div><section id="rem" aria-label="提醒"><div id="ri"><h2 id="rh"></h2><ul id="rl" tabindex="0" aria-label="緊急要完成的事"></ul></div><div class="sp gp" id="reg" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="調整提醒的高低" title="上下拉動調整高低，連點兩下恢復"></div></section></div>
-<div id="two"><section class="pane" aria-label="左側矩陣"><div class="ph"><h2 id="nL"></h2><p class="note" id="tL"></p><div class="seg" id="sL" role="group" aria-label="左側矩陣的時間刻度"></div></div>
+<div id="two"><section class="pane" aria-label="左側矩陣"><div class="ph"><h2 id="nL"></h2><p class="note" id="tL"></p><div class="seg" id="sL" role="group" aria-label="左側矩陣的時間刻度"></div><button type="button" class="mn" aria-pressed="false">手動</button></div>
 <div class="wrap"><div class="ylab" aria-hidden="true"><span>重要</span><span>不重要</span></div>
 <div class="m" id="mL"><div class="q q2"><b>計畫做</b>第二象限：重要不緊急</div><div class="q q1"><b>立刻做</b>第一象限：重要且緊急</div><div class="q q4"><b>刪除不做</b>第四象限：不重要不緊急</div><div class="q q3"><b>授權做</b>第三象限：不重要但緊急</div><div class="ct" id="cL" role="button" tabindex="0" aria-label="左側矩陣的中心點，用方向鍵調整四個象限的大小" title="拖曳調整四個象限的大小，連點兩下回到原點，右鍵選版型"></div></div>
 <div class="x0" id="xL"></div></div></section>
 <div class="sp" id="vs" role="separator" tabindex="0" aria-orientation="vertical" aria-label="調整左右矩陣的寬度" aria-valuemin="15" aria-valuemax="85" title="左右拉動調整寬度，連點兩下回到中間，右鍵選版型"><i></i></div>
-<section class="pane" aria-label="右側矩陣"><div class="ph"><h2 id="nR"></h2><p class="note" id="tR"></p><div class="seg" id="sR" role="group" aria-label="右側矩陣的時間刻度"></div></div>
+<section class="pane" aria-label="右側矩陣"><div class="ph"><h2 id="nR"></h2><p class="note" id="tR"></p><div class="seg" id="sR" role="group" aria-label="右側矩陣的時間刻度"></div><button type="button" class="mn" aria-pressed="false">手動</button></div>
 <div class="wrap"><div class="ylab" aria-hidden="true"><span>重要</span><span>不重要</span></div>
 <div class="m" id="mR"><div class="q q2"><b>計畫做</b>第二象限：重要不緊急</div><div class="q q1"><b>立刻做</b>第一象限：重要且緊急</div><div class="q q4"><b>刪除不做</b>第四象限：不重要不緊急</div><div class="q q3"><b>授權做</b>第三象限：不重要但緊急</div><div class="ct" id="cR" role="button" tabindex="0" aria-label="右側矩陣的中心點，用方向鍵調整四個象限的大小" title="拖曳調整四個象限的大小，連點兩下回到原點，右鍵選版型"></div></div>
 <div class="x0" id="xR"></div></div></section>
@@ -227,7 +231,8 @@ html:not(.busy) #mL{height:min(var(--mh,var(--mh0,clamp(360px,50vh,500px))),max(
 <div id="hov" role="tooltip" hidden></div>
 <div id="al" role="alertdialog" aria-label="日常提醒" hidden></div>
 <div id="toast" role="status" hidden><span></span><button type="button">復原</button></div>
-</main><script>{
+</main><script>{const TOUCH=matchMedia('(max-width:660px),(pointer:coarse)'),NARROW=matchMedia('(max-width:660px)');let manual=false
+
 const $=i=>document.getElementById(i),HR=36e5,KEY='eisen-sketch-v2',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const ds=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const shift=(d,n)=>{const[a,b,c]=d.split('-').map(Number);return ds(new Date(a,b-1,c+n,12))}
@@ -429,13 +434,15 @@ const shade=h=>{const B=rgb(h),W=[255,255,255],K=[12,20,24],lt=(k,t)=>{let c=mix
 const mine=()=>ui.my??THEME[typeof ui.th==='number'?ui.th:0][1]
 const theme=()=>{const r=document.documentElement.style,c=ui.th==='my'?mine():ui.th?THEME[ui.th][1]:null;for(let i=0;i<4;i++){const v=c&&shade(c[i]);for(const k of['','h','t','l','s'])v?r.setProperty(`--q${i+1}${k}`,css(v[k])):r.removeProperty(`--q${i+1}${k}`)}}
 const themeH=()=>`<h3>四象限配色</h3><div class="th" role="group">${THEME.map(([n,c],i)=>{const v=i?c.map(x=>css(shade(x).l)):c;return`<button type="button" data-set="th" data-v="${i}" aria-pressed="${ui.th===i}"><i>${[1,0,3,2].map(j=>`<b style="background:${v[j]}"></b>`).join('')}</i>${n}</button>`}).join('')}</div><h3>自己配色</h3><div class="my">${[1,0,3,2].map(j=>`<label><input type="color" data-my="${j}" value="${mine()[j]}">${QN[j+1]}</label>`).join('')}</div>${ui.my?`<div class="seg" style="margin-top:8px"><button type="button" data-set="th" data-v='"my"' aria-pressed="${ui.th==='my'}">套用我的配色</button></div>`:''}<p class="note">選好主色後，長週期的深底、短週期的淺底和文字顏色會自動調整。待辦本身的顏色不受影響。</p>`
-const draw=()=>{document.documentElement.classList.toggle('noax',!ui.ax);$('when').classList.toggle('root',!here);sync();heal();tint();theme();$('hov').hidden=true;mode();if(here&&!(byId(here)&&at(byId(here))))here=chain(here).filter(t=>at(t)).at(-1)?.id??null;nav();days();cal();rem();logs();axis();tiles();list();preview();daily();fitM()}
+const draw=()=>{document.documentElement.classList.toggle('noax',!ui.ax);$('when').classList.toggle('root',!here);sync();heal();tint();theme();$('hov').hidden=true;mode();if(here&&!(byId(here)&&at(byId(here))))here=chain(here).filter(t=>at(t)).at(-1)?.id??null;nav();days();cal();rem();logs();axis();tiles();list();preview();daily();phone();fitM()}
 addEventListener('resize',()=>fitM())
 const start=id=>{if(!low)auto=true;low=true;adding=false;edit=on=id;D=at(byId(id));dirty=false;if(D.imp.some((v,q)=>v!=null&&q!==0&&q!==3)||D.waitH!=null||D.ext)$('more').open=true;fill();draw()}
 const stop=()=>{if(auto)low=auto=false;edit=null;adding=false;dirty=false;D=blank();$('more').open=false;fill();draw()}
 for(const k of['L','R'])$('s'+k).onclick=e=>{const b=e.target.closest('button');if(b){const v=+b.dataset.s;if(k==='L')scL=v;else sc=v;store();draw();$('s'+k).children[v].focus()}}
 $('filters').onclick=e=>{const b=e.target.closest('button');if(b){flt=isNaN(b.dataset.f)?b.dataset.f:+b.dataset.f;list()}}
 $('find').oninput=list;$('sort').onchange=()=>{ui.sort=$('sort').value;store();list()}
+document.querySelectorAll('.mn').forEach(b=>b.onclick=()=>{manual=!manual;draw();say(manual?'手動已開：可以拖曳方塊、中心點和高低':'手動已關：滑動畫面不會移到方塊')})
+NARROW.addEventListener('change',draw);TOUCH.addEventListener('change',draw)
 $('dprev').onclick=()=>go(shift(day(),-1));$('dnext').onclick=()=>go(shift(day(),1));$('today').onclick=()=>go(ds(Date.now()));$('day').onchange=e=>go(e.target.value)
 $('kind').onclick=e=>{const b=e.target.closest('button');if(b){kd=+b.dataset.k;logs()}}
 $('ladd').onclick=()=>{const x=$('lt').value.trim();if(!x){$('lt').focus();return}mark();byId(lid()).log.push({id:uid(),d:day(),k:kd,x});$('lt').value='';delete drafts[lid()];store();logs();list();say('已加入日誌',true)}
@@ -522,7 +529,7 @@ const XY=e=>({ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]})
 const LR=e=>({ArrowLeft:-1,ArrowRight:1})[e.key],part=(el,e)=>{const r=$(el).getBoundingClientRect();return(e.clientX-r.left)/r.width}
 for(const[id,mv,key,step,rs]of[CT('L'),CT('R'),['vs',e=>setR(part('two',e)),LR,d=>setR(ui.r+d*.03),()=>ui.r=.5],['ls',e=>setL(part('low',e)),LR,d=>setL(ui.l+d*.03),()=>ui.l=.5],['hs',(e,o)=>setH(o.h+e.clientY-o.y),e=>({ArrowUp:-1,ArrowDown:1})[e.key],d=>setH($('mL').clientHeight+d*20),()=>{ui[document.documentElement.classList.contains('busy')?'bh':'mh']=null}]]){const E=$(id);let o=null,last=0,hold
  const end=()=>{clearTimeout(hold);o=null;E.classList.remove('go2')}
- E.onpointerdown=e=>{e.stopPropagation();if(e.button)return;o={x:e.clientX,y:e.clientY,h:$('mL').clientHeight,mv:false};E.setPointerCapture(e.pointerId);E.classList.add('go2');$('hov').hidden=true;if(e.pointerType==='touch')hold=setTimeout(()=>{if(o&&!o.mv){const{x,y}=o;end();full=false;menu(x,y)}},600)}
+ E.onpointerdown=e=>{e.stopPropagation();if(e.button||id!=='vs'&&id!=='ls'&&locked())return;o={x:e.clientX,y:e.clientY,h:$('mL').clientHeight,mv:false};E.setPointerCapture(e.pointerId);E.classList.add('go2');$('hov').hidden=true;if(e.pointerType==='touch')hold=setTimeout(()=>{if(o&&!o.mv){const{x,y}=o;end();full=false;menu(x,y)}},600)}
  E.onpointermove=e=>{if(!o)return;if(!o.mv&&Math.hypot(e.clientX-o.x,e.clientY-o.y)<4)return;o.mv=true;clearTimeout(hold);mv(e,o)}
  E.onpointerup=()=>{if(!o)return;if(o.mv){last=0;store()}else{const n=Date.now();if(n-last<400){last=0;rs();size();store()}else last=n}end()}
  E.onpointercancel=end
@@ -533,6 +540,9 @@ const info=(k,b)=>ui.hov&&as(k,()=>{const id=b.dataset.id,h=$('hov'),t=id==='dra
  const ks=own?kids(id).map(c=>at(c)).filter(c=>c&&!c.done).slice(0,3).map(c=>c.title).join('、'):''
  h.className='k'+q;h.innerHTML=`<b>${sw(id)}${esc(t.title||'未命名')}</b><p>${t.goal?'目標：'+esc(t.goal):'<small>還沒有填寫目標</small>'}</p><p><span class="chip">${QN[q]}</span> 重要 ${Math.round(p.i)}，緊急 ${Math.round(p.u)}</p>${hand(t)?`<p><span class="mt">手動調過</span> ${was(t)}</p>`:''}<p>${t.due!=null?new Date(t.due).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' 截止':'無截止日'}${s!=null?(s<=0?'，沒時間了':'，寬裕 '+span(s)):''}</p>${n.n?`<p>子項目完成 ${n.done}/${n.n}${ks?'：'+esc(ks)+(n.n-n.done>3?'等':''):''}</p>`:''}${lg?`<p><small>${md(lg.d)} ${KN[lg.k]}：${esc(lg.x)}</small></p>`:''}<p><small>連點編輯，右鍵有更多功能</small></p>`
  ghost(k,t);h.hidden=false;const r=b.getBoundingClientRect(),w=h.offsetWidth,H=h.offsetHeight,x=r.left+22;h.style.left=Math.max(12,Math.min(innerWidth-w-12,x-w/2))+'px';const below=r.bottom+22;h.style.top=(below+H<innerHeight-8?below:Math.max(8,r.top-H-22))+'px'})
+// 手機上滑動畫面容易誤拖，沒按「手動」前不讓方塊、中心點和高低拉桿被拖動
+const locked=()=>TOUCH.matches&&!manual&&!(edit||adding)
+const phone=()=>{document.documentElement.classList.toggle('lk',locked());for(const k of['L','R']){const n=$('t'+k),P=n.closest('.pane');NARROW.matches?P.append(n):P.querySelector('.ph').insertBefore(n,$('s'+k))}document.querySelectorAll('.mn').forEach(b=>b.setAttribute('aria-pressed',manual))}
 const free=()=>{if((edit||adding)&&dirty){say('請先儲存或取消編輯');return false}return true}
 const hit=(k,id)=>{if(k==='L'&&id!==here)enter(id,true);else if(id!==edit&&free()){if(edit||adding)stop();on=id;draw()}}
 const open1=id=>{if(id===edit||!byId(id)||!free())return;if(edit||adding)stop();here=byId(id).pid??null;flt='open';start(id);$('title').focus({preventScroll:true})}
@@ -563,12 +573,12 @@ M.addEventListener('focusout',()=>$('hov').hidden=true)
 M.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.ct'))return;const T=performance.now();if(tapd&&T-tapd.t<450&&Math.hypot(e.clientX-tapd.x,e.clientY-tapd.y)<24){dbl=tapd;tapd=null}else dbl=null
  const b=e.target.closest('span')?.closest('.t')??near(k,e.clientX,e.clientY);$('hov').hidden=true;if(!dbl){tapd={t:T,x:e.clientX,y:e.clientY,id:b?b.dataset.id:null};if(b&&b.dataset.id==='draft')tapd=null}
  clearTimeout(press);if(e.pointerType==='touch'&&tapd){const{x,y,id}=tapd;press=setTimeout(()=>{tapd=null;if(g){g.b.classList.remove('drag');g=null}cmenu(k,id,x,y)},550)}
- if(!b)return;g={b,id:b.dataset.id,x:e.clientX,y:e.clientY,mv:false};b.setPointerCapture(e.pointerId)})
+ if(!b)return;g={b,id:b.dataset.id,x:e.clientX,y:e.clientY,mv:false,lk:locked()};b.setPointerCapture(e.pointerId)})
 for(const t of['pointerup','pointercancel'])M.addEventListener(t,()=>clearTimeout(press))
 M.addEventListener('pointermove',e=>{if(tapd&&Math.hypot(e.clientX-tapd.x,e.clientY-tapd.y)>8){clearTimeout(press);tapd=null}if(dbl&&Math.hypot(e.clientX-dbl.x,e.clientY-dbl.y)>24)dbl=null})
 M.addEventListener('contextmenu',e=>{if(e.target.closest('.ct'))return;e.preventDefault();if(e.pointerType==='touch'||!$('cm').hidden)return;let x=e.clientX,y=e.clientY,b=e.target.closest('span')?.closest('.t')??near(k,x,y);const f=document.activeElement?.closest?.('.t');if(e.button!==2&&f&&M.contains(f)){b=f;const r=f.getBoundingClientRect();x=r.left+22;y=r.top+30}if(b?.dataset.id==='draft')return;tapd=null;cmenu(k,b?b.dataset.id:null,x,y)})
-M.addEventListener('pointermove',e=>{if(!g)return;if(!g.mv&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<5)return;g.mv=true;g.b.classList.add('drag');const r=M.getBoundingClientRect(),n=ui.cen[k];g.u=unp((e.clientX-r.left)/r.width*100,n.x);g.i=unp(100-(e.clientY-r.top)/r.height*100,n.y);g.b.style.left=pct(g.u,n.x)+'%';g.b.style.top=100-pct(g.i,n.y)+'%'})
-M.addEventListener('pointerup',()=>{if(dbl&&!g?.mv){const o=dbl;dbl=null;g=null;if(o.id)open1(o.id);else add1(k==='L'?up():here,spot(k,o.x,o.y));return}dbl=null;if(!g)return;const{mv,id,i,u}=g;g=null;if(mv){mark();const r=as(k,()=>place(id,i,u));on=id;commit(id,r)}else if(id!=='draft')hit(k,id)})
+M.addEventListener('pointermove',e=>{if(!g)return;if(g.lk){if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>8)g=null;return}if(!g.mv&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<5)return;g.mv=true;g.b.classList.add('drag');const r=M.getBoundingClientRect(),n=ui.cen[k];g.u=unp((e.clientX-r.left)/r.width*100,n.x);g.i=unp(100-(e.clientY-r.top)/r.height*100,n.y);g.b.style.left=pct(g.u,n.x)+'%';g.b.style.top=100-pct(g.i,n.y)+'%'})
+M.addEventListener('pointerup',()=>{if(dbl&&!g?.mv){const o=dbl;dbl=null;g=null;if(o.id)open1(o.id);else if(locked())say('先按「手動」，才能在空白處新增');else add1(k==='L'?up():here,spot(k,o.x,o.y));return}dbl=null;if(!g)return;const{mv,id,i,u}=g;g=null;if(mv){mark();const r=as(k,()=>place(id,i,u));on=id;commit(id,r)}else if(id!=='draft')hit(k,id)})
 M.addEventListener('pointercancel',()=>{g=null;tiles()})
 M.addEventListener('keydown',e=>{const b=e.target.closest('.t'),a={ArrowUp:[2,0],ArrowDown:[-2,0],ArrowLeft:[0,-2],ArrowRight:[0,2]}[e.key];if(!b)return;const id=b.dataset.id;if(a){e.preventDefault();mark();commit(id,as(k,()=>{const p=pos(id===edit||id==='draft'?D:at(byId(id)));return place(id,p.i+a[0],p.u+a[1])}));M.querySelector(`[data-id="${id}"]`)?.focus()}else if((e.key==='Enter'||e.key===' ')&&id!=='draft'){e.preventDefault();e.key===' '?hit(k,id):open1(id)}})
 }
@@ -643,7 +653,7 @@ const daily=()=>{alarm();rowH();const d=day(),T=ds(Date.now()),past=d<T,today=d=
 // 拉動時先固定整頁高度，頁面變短才不會讓捲動位置跳掉
 const zf=e=>e.offsetWidth?e.getBoundingClientRect().width/e.offsetWidth:1
 const MN=document.querySelector('main'),grip=(id,k,el,lo,hi,after)=>{const E=$(id),set=v=>{if(v!=null){v=Math.round(Math.max(lo(),Math.min(hi(),v)));if(k==='rlh'){const c=document.documentElement.classList,o=c.contains('rlh');c.remove('rlh');const n=el.scrollHeight;c.toggle('rlh',o);if(v>=n)v=null}else if(k==='lwh'&&v>=el.scrollHeight)v=null}ui[k]=v;size();after?.()};let q=null
- E.onpointerdown=e=>{if(e.button)return;e.preventDefault();q={y:e.clientY,h:el.offsetHeight,z:zf(el)};MN.style.minHeight=MN.offsetHeight+'px';E.setPointerCapture(e.pointerId);E.classList.add('go2')}
+ E.onpointerdown=e=>{if(e.button||locked())return;e.preventDefault();q={y:e.clientY,h:el.offsetHeight,z:zf(el)};MN.style.minHeight=MN.offsetHeight+'px';E.setPointerCapture(e.pointerId);E.classList.add('go2')}
  E.onpointermove=e=>{if(q&&(q.mv||Math.abs(e.clientY-q.y)>2)){q.mv=true;set(q.h+(e.clientY-q.y)/q.z)}}
  E.onpointerup=E.onpointercancel=()=>{if(q?.mv)store();q=null;MN.style.minHeight='';E.classList.remove('go2')}
  E.ondblclick=()=>{set(null);store()}
