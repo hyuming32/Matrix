@@ -32,6 +32,10 @@
 - [PDF 版（附畫面截圖）](docs/Matrix-Fun2young-guide.pdf)
 - [Blogger 文章原始碼](docs/blogger.html)
 
+## 隱私政策
+
+<https://matrix.fun2young.com/privacy.html>
+
 ## 聯絡
 
 funtooyoung@gmail.com
