@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Matrix-Fun2young Logo 1 Icon">
+  <!-- 圓角深藍綠底板 -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="#0F4C5C"/>
+
+  <!-- 左上象限：計畫做（淺天藍圓角扇形塊） -->
+  <path d="M 104 104 H 228 V 204 A 52 52 0 0 0 204 228 H 104 Z" fill="#76B3C7"/>
+
+  <!-- 右上象限：立刻做（珊瑚橘焦點菱形／星標塊） -->
+  <rect x="284" y="96" width="132" height="132" rx="34" fill="#F26B5B"/>
+  <circle cx="350" cy="162" r="24" fill="#FFFFFF"/>
+
+  <!-- 左下象限：授權做（暖米黃圓角塊） -->
+  <rect x="104" y="284" width="124" height="124" rx="62" fill="#E9D8A6"/>
+
+  <!-- 右下象限：刪除不做（沉穩青綠幾何弧塊） -->
+  <path d="M 284 284 H 408 V 364 A 44 44 0 0 1 364 408 H 284 Z" fill="#2B7A78"/>
+
+  <!-- 羅盤十字導引軸 -->
+  <line x1="256" y1="76" x2="256" y2="436" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+  <line x1="76" y1="256" x2="436" y2="256" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- 中央羅盤軸心 -->
+  <circle cx="256" cy="256" r="42" fill="#0F4C5C" stroke="#FFFFFF" stroke-width="16"/>
+  <circle cx="256" cy="256" r="14" fill="#F26B5B"/>
+</svg>
